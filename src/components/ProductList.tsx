@@ -1,4 +1,4 @@
-import type { Product } from "../types/prodcut";
+import type { Product } from "../types/product";
 import ProductCard from "./ProductCard";
 import { useCart } from "../context/CartContext";
 
@@ -9,7 +9,7 @@ type ProductCardProps = {
 function ProductList({products} : ProductCardProps) {
 
 
-       const {cart ,setCart, showOrderConfirm, setShowOrderConfirm , increaseQty, decreaseQty} = useCart();
+       const {cart ,setCart, setShowOrderConfirm , increaseQty, decreaseQty} = useCart();
        
        const total = cart.reduce((total,item)=>{
             return (total + item.price*item.quantity)
@@ -21,7 +21,8 @@ function ProductList({products} : ProductCardProps) {
              setCart((prev)=> prev.filter((item)=>item.id !==id))
        }
 
-console.log(showOrderConfirm);
+       const totalQty = cart.reduce((sum,item)=> sum + item.quantity, 0)
+
     return(
         <div className="w-full max-w-[1600px]  lg:m-20 m-14 grid grid-cols-1 xl:grid-cols-[7fr_3fr] gap-8">
             
@@ -40,7 +41,7 @@ console.log(showOrderConfirm);
                         <div className=" self-start min-h-88 bg-[hsl(20,50%,98%)] rounded-2xl grid">
                                         <div className="w-full  h-20 flex  justify-center items-center mb-5 mt-5 ">
                                             <div className="w-[85%] flex justify-between items-center ">
-                                                <h1 className="text-[hsl(14,86%,42%)]  font-bold text-xl md:text-3xl">Your Cart ({cart.length}) </h1>
+                                                <h1 className="text-[hsl(14,86%,42%)]  font-bold text-xl md:text-3xl">Your Cart ({totalQty}) </h1>
                                             </div>
                                             </div>
 
@@ -48,7 +49,7 @@ console.log(showOrderConfirm);
                                      {
                                         cart.map((item)=>{
                                             return(
-                                                   <div className=" w-full h-20  flex items-center flex-col mb-3">
+                                                   <div key={item.id} className=" w-full h-20  flex items-center flex-col mb-3">
                                                         <div className="w-[85%] flex justify-center h-full  border-b-2  border-[hsl(13,31%,94%)]">
                                                             <div className="w-full grid  min-h-20  gap-1 pb-5 rounded-2xl">
                                                                     <label className="pt-1 font-bold text-sm md:text-lg">{item.name}</label>
@@ -92,9 +93,7 @@ console.log(showOrderConfirm);
                                             <img src="/assets/images/icon-carbon-neutral.svg" className="w-6" alt="icon-carbon-neutral"/>
                                             <span className="text-sm md:text-md"> This is a <b> carbon-neutral </b> delivery</span>
                                         </div>
-                                        <div onClick={()=>setShowOrderConfirm(true)} className="hover:cursor-pointer flex justify-center bg-[hsl(14,86%,42%)] gap-2 w-[85%] h-15 rounded-4xl">
-                                            <button onClick={()=>setShowOrderConfirm(true)} className=" hover:cursor-pointer font-semibold text-white">Confirm Order</button>
-                                        </div>
+                                        <button onClick={()=>setShowOrderConfirm(true)} className="hover:cursor-pointer flex justify-center items-center font-semibold text-white bg-[hsl(14,86%,42%)] gap-2 w-[85%] h-15 rounded-4xl">Confirm Order</button>
                                      </div>
                             </div> 
                             
