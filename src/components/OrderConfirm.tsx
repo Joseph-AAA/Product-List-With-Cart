@@ -25,10 +25,10 @@ function OrderConfirm(){
                                         <div className="w-full    h-25 flex flex-col items-center pl-0 mb-25 md:mb-15  mt-5 ">
                                             <div className="w-[85%] flex items-center justify-between ">
                                                 <img src={orderConfirm} className="w-12" alt="icon-order-confirmed"/>
-                                                <span onClick={resetAll}  className="w-10 h-10 hover:cursor-pointer  border-2 border-[hsl(7,20%,60%)] 
+                                                <button onClick={resetAll} aria-label="Close and start new order" className="w-10 h-10 hover:cursor-pointer  border-2 border-[hsl(7,20%,60%)] 
                                                                        text-[hsl(7,20%,60%)]  font-bold text-xl items-center rounded-lg flex justify-center">
                                                                     X
-                                                </span>
+                                                </button>
                                             </div>
                                             
                                             <div className="w-[85%] flex flex-col items-start justify-center mb-5">
@@ -90,9 +90,7 @@ function OrderConfirm(){
                                             <img src="/assets/images/icon-carbon-neutral.svg" className="w-6" alt="icon-carbon-neutral"/>
                                             <span className="text-sm md:text-2xl"> This is a <b> carbon-neutral </b> delivery</span>
                                         </div> */}
-                                        <div onClick={resetAll} className="hover:cursor-pointer flex justify-center bg-[hsl(14,86%,42%)] gap-2 w-[85%] h-15 rounded-4xl">
-                                            <button onClick={resetAll} className=" hover:cursor-pointer font-semibold text-white">Start New Order</button>
-                                        </div>
+                                        <button onClick={resetAll} className="hover:cursor-pointer flex justify-center items-center font-semibold text-white bg-[hsl(14,86%,42%)] gap-2 w-[85%] h-15 rounded-4xl">Start New Order</button>
                                      </div>
                 </div> 
             </div>

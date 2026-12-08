@@ -1,4 +1,4 @@
-import type { Product } from "../types/prodcut";
+import type { Product } from "../types/product";
 import addToCartImg from "/assets/images/icon-add-to-cart.svg"
 import { useCart } from "../context/CartContext";
 type ProductCardProps = {
@@ -13,7 +13,7 @@ function ProductCard({product} : ProductCardProps ){
             category,
             name,
             price,
-            image: { thumbnail, mobile, tablet, desktop },
+            image: { mobile, tablet, desktop },
      } = product ;
 
 
@@ -46,9 +46,9 @@ function ProductCard({product} : ProductCardProps ){
                     <source media="(min-width: 480px)" srcSet={mobile} />
                     <img 
                         src={mobile}
-                        alt={thumbnail}
+                        alt={name}
                         
-                        className={`rounded-xl ${cartItem ? "border-3 border-[hsl(14,86%,42%)] rounded-xl " : ""}  "w-full h-auto rounded-xl"`}
+                        className={`w-full h-auto rounded-xl ${cartItem ? "border-3 border-[hsl(14,86%,42%)]" : ""}`}
                     />
                 </picture>
 
@@ -63,11 +63,11 @@ function ProductCard({product} : ProductCardProps ){
                                                 rounded-4xl flex justify-center items-center ">
 
                                     <div className="hover:cursor-pointer  w-45 flex justify-between items-center text-[hsl(20,50%,98%)]">
-                                        <span onClick={()=>decreaseQty(id)} className="w-8 h-8 rounded-2xl border-2 border-[hsl(20,50%,98%)] 
-                                                        flex items-center justify-center  text-4xl pb-1"> - </span>
+                                        <button onClick={()=>decreaseQty(id)} aria-label={`Decrease quantity of ${name}`} className="hover:cursor-pointer w-8 h-8 rounded-2xl border-2 border-[hsl(20,50%,98%)] 
+                                                        flex items-center justify-center  text-4xl pb-1"> - </button>
                                         <span className="font-bold  text-xl">{itemQty}</span>
-                                    <span onClick={()=>increaseQty(id)}  className="hover:cursor-pointer  w-8 h-8 rounded-2xl border-2 border-[hsl(20,50%,98%)] 
-                                                        flex items-center justify-center  text-4xl"> + </span>
+                                    <button onClick={()=>increaseQty(id)} aria-label={`Increase quantity of ${name}`} className="hover:cursor-pointer  w-8 h-8 rounded-2xl border-2 border-[hsl(20,50%,98%)] 
+                                                        flex items-center justify-center  text-4xl"> + </button>
 
                                     </div>
                                     
@@ -92,7 +92,7 @@ function ProductCard({product} : ProductCardProps ){
             <div>
                     <label className="text-[hsl(7,20%,60%)] text-lg">{category}</label>
                     <h3 className="text-[hsl(12,20%,44%)] mt-1 mb-1 font-bold text-lg">{name}</h3>
-                    <p className="text-[#BC6A4C] text-xl font-bold">${price}.00</p>
+                    <p className="text-[#BC6A4C] text-xl font-bold">${price.toFixed(2)}</p>
             </div>
         </div>
         
